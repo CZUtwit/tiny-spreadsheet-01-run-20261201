@@ -1,7 +1,7 @@
 import{readdirSync as RD,readFileSync as RF,writeFileSync as WF,mkdirSync as MK}from'node:fs';
 let refs=[];
 const[D,V,R,N,A,U,C]=['#DIV/0!','#VALUE!','#REF!','#NAME?','#N/A','#NUM!','#CIRC!'].map(c=>[c]),isE=Array.isArray,th=e=>{throw e},
-fin=x=>Number.isFinite(x)?x:U,EM=Date.UTC(1899,11,30),M=Math,PRI=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d{0,2}(?::\$?[A-Z]\$?[1-9]\d{0,2})?)(?![A-Za-z0-9_.(])|([A-Za-z_][A-Za-z0-9_.]*)|(\())/y,PR={'=':1,'<>':1,'<':1,'>':1,'<=':1,'>=':1,'&':2,'+':3,'-':3,'*':4,'/':4,'^':5},
+fin=x=>Number.isFinite(x)?x:U,EM=Date.UTC(1899,11,30),M=Math,H=864e5,Z=2958465,PRI=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d{0,2}(?::\$?[A-Z]\$?[1-9]\d{0,2})?)(?![A-Za-z0-9_.(])|([A-Za-z_][A-Za-z0-9_.]*)|(\())/y,PR={'=':1,'<>':1,'<':1,'>':1,'<=':1,'>=':1,'&':2,'+':3,'-':3,'*':4,'/':4,'^':5},
 rf=w=>[w.charCodeAt(0)-64,+w.slice(1)],parse=src=>{let i=0;
 const ws=()=>{while(/\s/.test(src[i]||''))i++},
 pk=()=>{ws();
@@ -105,8 +105,8 @@ const t=tt(ev(a[0])),n=a[1]?wn(a[1]):1;
 return n<0?th(V):l?t.slice(0,n):n===0?'':t.slice(-n)},
 part=(a,k)=>{ac(a,1,1)||th(V);
 const n=M.floor(tn(ev(a[0])));
-if(n<61||n>2958465)th(U);
-const d=new Date(EM+n*864e5);
+if(n<61||n>Z)th(U);
+const d=new Date(EM+n*H);
 return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()][k]},
 F={SUM:a=>fin(sm(ns(a))),AVERAGE:a=>{const x=ns(a);
 return x.length?fin(sm(x)/x.length):D},
@@ -138,8 +138,8 @@ return s},
 LEFT:a=>side(a,1),RIGHT:a=>side(a,0),LEN:a=>ac(a,1,1)?tt(ev(a[0])).length:th(V),DATE:a=>{ac(a,3,3)||th(V);
 const[y,m,d]=a.map(wn);
 if(y<1900||y>9999)th(U);
-const s=(Date.UTC(y,m-1,d)-EM)/864e5;
-return s>=61&&s<=2958465?s:th(U)},
+const s=(Date.UTC(y,m-1,d)-EM)/H;
+return s>=61&&s<=Z?s:th(U)},
 YEAR:a=>part(a,0),MONTH:a=>part(a,1),DAY:a=>part(a,2)},
 EV=[n=>n[1],n=>cv(n[1],n[2]),()=>th(V),n=>{const op=n[1],a=evS(n[2]),b=evS(n[3]);
 if(op==='&')return tt(a)+tt(b);
