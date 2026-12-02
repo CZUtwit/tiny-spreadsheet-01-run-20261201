@@ -44,7 +44,7 @@ tree=ex(0);
 ws();
 if(i<src.length)th(0);
 return tree},
-cn=s=>s[0]==="'"?s.slice(1):s==='TRUE'?true:s==='FALSE'?false:/^-?\d+(\.\d+)?$/.test(s)?Number(s):s,run=text=>{const fs=[],at=new Map();
+cn=s=>s[0]==="'"?s.slice(1):s==='TRUE'||s==='FALSE'?s==='TRUE':/^-?\d+(\.\d+)?$/.test(s)?+s:s,run=text=>{const fs=[],at=new Map();
 for(const line of text.split('\n'))if(line){const tb=line.indexOf('\t'),ct=line.slice(tb+1),f=ct[0]==='=',c=line.charCodeAt(0)-64,r=+line.slice(1,tb);
 let ast=null,v=f?undefined:cn(ct),rf2=[];
 if(f){refs=rf2;
